@@ -31,7 +31,8 @@
 <p>
   <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" alt="C#"/>
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white" alt="Java"/>
-  **Learn how to use ChatGPT to vibe something for fun.**
+  
+  <strong>Learn how to use ChatGPT to vibe something for fun.</strong>
 </p>
   
   
