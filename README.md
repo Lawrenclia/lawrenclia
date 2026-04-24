@@ -15,8 +15,8 @@
 ### 🧭 About Me
 
 - 🎓 Majoring in **Computer Science and Technology (IEEE Pilot Class)** at **Shanghai Jiao Tong University**.
-- 🤖 Exploring **PyTorch** and **machine learning** recently.
-- 📫 Reach me at **[chianghx23@gmail.com](mailto:chianghx23@gmail.com)**
+- 🤖 <del>Exploring **PyTorch** and **machine learning** recently</del>.
+- 📫 Reach me at **[chianghx23@gmail.com](mailto:chianghx23@gmail.com)** or **[chianghx@sjtu.edu.cn](mailto:chianghx@sjtu.edu.cn)**
 
 ---
 
@@ -31,6 +31,7 @@
 <p>
   <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" alt="C#"/>
   <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white" alt="Java"/>
+  **Learn how to use ChatGPT to vibe something for fun.**
 </p>
   
   
