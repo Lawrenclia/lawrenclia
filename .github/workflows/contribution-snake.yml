@@ -1,0 +1,85 @@
+name: Contribution snake
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/contribution-snake.yml]
+  schedule:
+    - cron: '17 2 * * *'
+
+permissions: {}
+
+concurrency:
+  group: contribution-snake
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Generate light and dark animations
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        with:
+          github_user_name: Lawrenclia
+          outputs: |
+            dist/github-snake.svg?palette=github-light
+            dist/github-snake-dark.svg?palette=github-dark
+      - name: Transfer generated animations
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contribution-snake
+          path: |
+            dist/github-snake.svg
+            dist/github-snake-dark.svg
+          if-no-files-found: error
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download animations
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: contribution-snake
+          path: "${{ runner.temp }}/snake-art"
+      - name: Publish animations to contribution-snake branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          branch=contribution-snake
+          art="$RUNNER_TEMP/snake-art"
+          work="$(mktemp -d)"
+          cd "$work"
+          git init -q -b "$branch"
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          authed_git() {
+            git -c "http.https://github.com/.extraheader=AUTHORIZATION: basic $auth" "$@"
+          }
+
+          refs="$(authed_git ls-remote --heads origin "refs/heads/$branch")"
+          if [[ -n "$refs" ]]; then
+            authed_git fetch --depth=1 origin "refs/heads/$branch"
+            git checkout -q -B "$branch" FETCH_HEAD
+          fi
+
+          for file in github-snake.svg github-snake-dark.svg; do
+            test -s "$art/$file"
+            cp "$art/$file" "$file"
+          done
+          git add -- github-snake.svg github-snake-dark.svg
+          if git diff --cached --quiet; then
+            echo 'Contribution animations unchanged.'
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update contribution snake animations'
+          authed_git push origin "HEAD:refs/heads/$branch"
