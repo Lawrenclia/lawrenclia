@@ -33,3 +33,10 @@
 <p align="left">
   <img height="130px" src="https://github-readme-stats-lawrenclia.vercel.app/api/top-langs/?username=Lawrenclia&layout=compact" />
 </p>
+
+### 🐍 Contribution Snake
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lawrenclia/lawrenclia/contribution-snake/github-snake-dark.svg">
+  <img alt="Animated snake moving through my GitHub contribution grid" src="https://raw.githubusercontent.com/Lawrenclia/lawrenclia/contribution-snake/github-snake.svg">
+</picture>

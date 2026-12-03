@@ -33,3 +33,10 @@
 <p align="left">
   <img height="130px" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Lawrenclia&theme=buefy&layout=compact" />
 </p>
+
+### 🐍 贡献格贪吃蛇
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Lawrenclia/lawrenclia/contribution-snake/github-snake-dark.svg">
+  <img alt="贪吃蛇沿着 GitHub 贡献格移动的动画" src="https://raw.githubusercontent.com/Lawrenclia/lawrenclia/contribution-snake/github-snake.svg">
+</picture>
