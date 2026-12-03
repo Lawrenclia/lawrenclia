@@ -21,21 +21,11 @@
 ---
 
 ### 💻 Languages & Tools
-#### Main
-<p>
-  <img src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" alt="C++"/>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python"/>
-</p>
 
-#### Currently Learning
-<p>
-  <img src="https://img.shields.io/badge/C%23-239120?style=for-the-badge&logo=c-sharp&logoColor=white" alt="C#"/>
-  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=java&logoColor=white" alt="Java"/>
-  
-  <strong>Learn how to use ChatGPT to vibe something for fun.</strong>
-</p>
-  
-  
+![C++, Python, C#, and Java badges, crossed out](assets/crossed-out-language-badges.svg)
+
+#### 🤖 Deep diving into Codex, Claude, and Gemini
+
 --- 
 
 ### 📊 GitHub Stats
